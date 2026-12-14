@@ -1,0 +1,13 @@
+{
+  "title": "大模型、Agent 与 Harness 评测：面向岗位的知识体系",
+  "description": "面向大模型 / Agent / Harness 评测工程师的知识体系：岗位画像、被测对象、评分器、基准有效性、统计设计、评测集与平台工程、安全评测、工具链与落地案例。",
+  "author": "zing",
+  "language": "zh-CN",
+  "gitbook": "3.2.3",
+  "root": ".",
+  "structure": {
+    "readme": "README.md",
+    "summary": "SUMMARY.md"
+  },
+  "plugins": []
+}

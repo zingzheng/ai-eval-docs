@@ -1,0 +1,17 @@
+{
+  "name": "ai-eval-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "大模型、Agent 与 Harness 评测知识体系：源文件分支与 GitHub Pages 自动发布",
+  "engines": {
+    "node": "12.22.12"
+  },
+  "scripts": {
+    "build:book": "python build_gitbook.py",
+    "verify:book": "python verify_gitbook.py",
+    "fetch:gitbook": "python scripts/install_gitbook.py",
+    "patch:cpr": "python scripts/patch_cpr.py",
+    "build:site": "gitbook build gitbook",
+    "build": "npm run build:book && npm run verify:book && npm run fetch:gitbook && npm run patch:cpr && npm run build:site"
+  }
+}

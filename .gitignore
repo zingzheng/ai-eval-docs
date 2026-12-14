@@ -1,0 +1,34 @@
+# GitBook 构建产物与依赖（由 workflow 现场生成）
+gitbook/_book/
+gitbook/node_modules/
+_book/
+node_modules/
+
+# 由根目录原稿经 build_gitbook.py 生成，不纳入源文件分支
+gitbook/part1-orientation/*.md
+gitbook/part2-methods/*.md
+gitbook/part3-engineering/*.md
+gitbook/part4-cases/*.md
+gitbook/research/jd-corpus.md
+gitbook/research/jd_tally.py
+
+# 资源目录只保留占位文件
+gitbook/assets/*
+!gitbook/assets/.gitkeep
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# npm 日志
+npm-debug.log*
+.npm/
+
+# 工作区元数据
+.workbuddy/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
