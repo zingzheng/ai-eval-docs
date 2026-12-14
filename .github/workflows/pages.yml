@@ -21,7 +21,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      GITBOOK_DIR: ${{ runner.temp }}/gitbook
+      GITBOOK_DIR: ${{ github.workspace }}/.gitbook-cache
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
