@@ -52,7 +52,7 @@ jobs:
         run: npm run patch:cpr
 
       - name: Build static site
-        run: npm run build:site
+        run: node "$(npm root -g)/gitbook-cli/bin/gitbook.js" build gitbook
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
