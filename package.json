@@ -11,7 +11,8 @@
     "verify:book": "python verify_gitbook.py",
     "fetch:gitbook": "python scripts/install_gitbook.py",
     "patch:cpr": "python scripts/patch_cpr.py",
+    "patch:npmfs": "python scripts/patch_npm_fs.py",
     "build:site": "gitbook build gitbook",
-    "build": "npm run build:book && npm run verify:book && npm run fetch:gitbook && npm run patch:cpr && npm run build:site"
+    "build": "npm run patch:npmfs && npm run build:book && npm run verify:book && npm run fetch:gitbook && npm run patch:cpr && npm run build:site"
   }
 }

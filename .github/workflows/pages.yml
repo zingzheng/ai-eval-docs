@@ -39,6 +39,9 @@ jobs:
       - name: Install pinned GitBook CLI globally
         run: npm install -g gitbook-cli@2.3.2 --no-audit --no-fund
 
+      - name: Patch gitbook-cli graceful-fs for Node 12
+        run: npm run patch:npmfs
+
       - name: Build book sources from manuscripts
         run: npm run build:book
 
