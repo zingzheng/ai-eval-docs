@@ -29,7 +29,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.11"
 
       - name: Set up Node.js for legacy GitBook CLI
         uses: actions/setup-node@v4
@@ -39,8 +39,20 @@ jobs:
       - name: Install pinned GitBook CLI globally
         run: npm install -g gitbook-cli@2.3.2 --no-audit --no-fund
 
-      - name: Build book sources, verify, patch cpr, build site
-        run: npm run build
+      - name: Build book sources from manuscripts
+        run: npm run build:book
+
+      - name: Verify links and anchors
+        run: npm run verify:book
+
+      - name: Install GitBook 3.2.3 runtime
+        run: npm run fetch:gitbook
+
+      - name: Patch cpr
+        run: npm run patch:cpr
+
+      - name: Build static site
+        run: npm run build:site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
