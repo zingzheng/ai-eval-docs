@@ -52,7 +52,15 @@ jobs:
         run: npm run patch:cpr
 
       - name: Build static site
-        run: node "$(npm root -g)/gitbook-cli/bin/gitbook.js" build gitbook
+        run: |
+          set +e
+          node "$(npm root -g)/gitbook-cli/bin/gitbook.js" build gitbook > /tmp/gitbook-build.log 2>&1
+          code=$?
+          cat /tmp/gitbook-build.log
+          if [ $code -ne 0 ]; then
+            echo "::error::$(tail -n 40 /tmp/gitbook-build.log | tr '\n' ' ')"
+          fi
+          exit $code
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
